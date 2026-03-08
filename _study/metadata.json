@@ -4,7 +4,7 @@
   "documents": [
     {
       "id": "architecture",
-      "path": "docs/architecture.md",
+      "path": "_study/architecture.md",
       "title": "MLflow アーキテクチャ全体像",
       "description": "MLflow の4大機能（Tracking/Model Registry/Projects/Serving）の概要・コンポーネント構成（Tracking Server/Backend Store/Artifact Store）・Flask+FastAPI のサーバー構成・Store 抽象化レイヤー・Fluent API vs Client API の使い分け・各コンポーネントドキュメントへの優先度付きリンク集",
       "tags": ["アーキテクチャ", "概要", "Tracking", "Model Registry", "Artifact Store"],
@@ -14,7 +14,7 @@
     },
     {
       "id": "glossary",
-      "path": "docs/glossary.md",
+      "path": "_study/glossary.md",
       "title": "用語集（MLflow / MLOps）",
       "description": "Experiment/Run/Metric/Param/Tag/Artifact/Model/RegisteredModel/ModelVersion/Span/Trace/LoggedModel の概念定義・MLflow エンティティの型と関係・MLOps 文脈での用語（Champion-Challenger、Shadow Deployment 等）・略称一覧",
       "tags": ["用語集", "Experiment", "Run", "Artifact", "Trace", "MLOps"],
