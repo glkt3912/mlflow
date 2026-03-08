@@ -71,6 +71,16 @@
       "industry": ["IT"],
       "topics": ["ArtifactRepository", "ArtifactRepositoryRegistry", "S3ArtifactRepository", "GCSArtifactRepository", "AzureBlobArtifactRepository", "HttpArtifactRepository", "MultipartUpload", "PresignedURL", "ThreadPoolExecutor"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "store_sqlalchemy",
+      "path": "_study/store_sqlalchemy.md",
+      "title": "MLflow SQLAlchemy Tracking Store",
+      "description": "SqlAlchemyStore の DB 接続管理・ManagedSessionMaker・ORM テーブル定義（experiments/runs/metrics/latest_metrics/params/tags/trace_info/spans）・log_batch()の重複排除とリトライ・search_runs()のサブクエリ+JOIN構築・NaN/NULL対応のCASE WHEN ORDER BY・Eager Loading・WorkspaceAwareSqlAlchemyStore・Alembicマイグレーション",
+      "tags": ["SQLAlchemy", "Store", "Database", "log_batch", "search_runs", "ワークスペース", "Alembic"],
+      "industry": ["IT"],
+      "topics": ["SqlAlchemyStore", "ManagedSessionMaker", "log_batch", "log_metrics", "log_params", "set_tags", "search_runs", "latest_metrics", "selectinload", "WorkspaceAware", "Alembic", "IntegrityError"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
