@@ -101,6 +101,16 @@
       "industry": ["IT"],
       "topics": ["mlflow.run", "_run", "LocalBackend", "AbstractBackend", "load_backend", "EntryPoint", "Parameter", "compute_command", "get_or_create_run", "get_run_env_vars", "DatabricksSubmittedRun", "LocalSubmittedRun", "KubernetesSubmittedRun", "subprocess.Popen", "fetch_and_validate_project"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "overview_for_nodejs_dev",
+      "path": "_study/overview_for_nodejs_dev.md",
+      "title": "MLflow 全体概要 — Node.js/NestJS 開発者向け",
+      "description": "NestJS/Node.js 開発者・Python 初学者向けの MLflow 入門。Tracking=構造化ログ+DB・Model Registry=npm+Git tag・Projects=Docker Compose+package.json・Serving=Express API 化 という対応で概念を解説。Store パターン=Repositoryパターン・デコレーター・Autologging=AOP・Tracing=OpenTelemetry といった既知の概念へのマッピング。混乱しがちなポイント（Fluent API vs Client API・Backend Store vs Artifact Store・Flask vs FastAPI）の解説と学習ロードマップ",
+      "tags": ["概要", "入門", "Node.js", "NestJS", "Python初学者", "アーキテクチャ"],
+      "industry": ["IT"],
+      "topics": ["Experiment", "Run", "Param", "Metric", "Artifact", "TrackingServer", "ArtifactStore", "BackendStore", "ModelRegistry", "Autologging", "Tracing", "FluentAPI", "MlflowClient"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
