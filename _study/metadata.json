@@ -51,6 +51,26 @@
       "industry": ["IT"],
       "topics": ["mlflow.trace", "LiveSpan", "TracerProvider", "SpanProcessor", "SpanExporter", "InMemoryTraceManager", "TracingClient", "TraceInfo", "SpanType", "TokenUsage", "DistributedTracing"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "model_registry",
+      "path": "_study/model_registry.md",
+      "title": "MLflow Model Registry",
+      "description": "RegisteredModel/ModelVersion/Alias のエンティティ設計・mlflow.register_model() から Store 保存までのフロー・ステージ遷移（None/Staging/Production/Archived）・SQLAlchemyStore のリトライループ・FileStore のディレクトリ構造・Prompt との共存（IS_PROMPT_TAG_KEY）・await_creation_for ポーリング・Tracking Store との独立性",
+      "tags": ["Model Registry", "RegisteredModel", "ModelVersion", "Alias", "ステージ遷移"],
+      "industry": ["IT"],
+      "topics": ["register_model", "ModelRegistryClient", "SQLAlchemyStore", "FileStore", "transition_stage", "Alias", "STAGE_PRODUCTION", "await_creation", "Prompt"],
+      "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "artifacts",
+      "path": "_study/artifacts.md",
+      "title": "MLflow Artifact Store",
+      "description": "URI スキームから実装を選択する Registry パターン・12+ バックエンド（Local/S3/GCS/Azure/HTTP 等）・マルチパートアップロード（Presigned URL/ブロック方式）・並列ダウンロード（ThreadPoolExecutor）・非同期ロギング・S3クライアントキャッシュ・ArtifactRepository キャッシュ・エラーハンドリング（リトライ・認証リフレッシュ）",
+      "tags": ["Artifact Store", "S3", "GCS", "Azure", "マルチパートアップロード", "HTTP"],
+      "industry": ["IT"],
+      "topics": ["ArtifactRepository", "ArtifactRepositoryRegistry", "S3ArtifactRepository", "GCSArtifactRepository", "AzureBlobArtifactRepository", "HttpArtifactRepository", "MultipartUpload", "PresignedURL", "ThreadPoolExecutor"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
