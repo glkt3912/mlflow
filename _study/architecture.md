@@ -9,14 +9,14 @@ MLflow は **実験追跡・モデル管理・推論サービング** を統合�
 
 ## 2. 機能ブロック概要
 
-| 機能 | 役割 | 主要ソース |
-|------|------|-----------|
-| **Tracking** | 実験（Experiment）・実行（Run）・メトリクス・パラメータの記録 | `mlflow/tracking/` |
-| **Model Registry** | モデルバージョニング・ステージ管理（Staging/Production） | `mlflow/store/model_registry/` |
-| **Projects** | 再現可能な ML プロジェクト実行（MLproject ファイル） | `mlflow/projects/` |
-| **Model Serving** | pyfunc ラッパーによる統一モデルサービング | `mlflow/pyfunc/` |
-| **Tracing** | OpenTelemetry ベースの LLM・AI アプリトレーシング | `mlflow/tracing/` |
-| **Evaluation** | LLM 評価メトリクス（GenAI Judge 等） | `mlflow/metrics/genai/` |
+| 機能               | 役割                                                          | 主要ソース                     |
+| ------------------ | ------------------------------------------------------------- | ------------------------------ |
+| **Tracking**       | 実験（Experiment）・実行（Run）・メトリクス・パラメータの記録 | `mlflow/tracking/`             |
+| **Model Registry** | モデルバージョニング・ステージ管理（Staging/Production）      | `mlflow/store/model_registry/` |
+| **Projects**       | 再現可能な ML プロジェクト実行（MLproject ファイル）          | `mlflow/projects/`             |
+| **Model Serving**  | pyfunc ラッパーによる統一モデルサービング                     | `mlflow/pyfunc/`               |
+| **Tracing**        | OpenTelemetry ベースの LLM・AI アプリトレーシング             | `mlflow/tracing/`              |
+| **Evaluation**     | LLM 評価メトリクス（GenAI Judge 等）                          | `mlflow/metrics/genai/`        |
 
 ---
 
@@ -121,13 +121,14 @@ FastAPI App (fastapi_app.py)
 
 MLflow の最重要設計パターン。ストレージバックエンドを差し替え可能にする。
 
-| Store 種別 | 抽象クラス | 主要実装 |
-|-----------|-----------|---------|
-| Tracking Store | `AbstractStore` | `SQLAlchemyStore`, `FileStore`, `RestStore` |
-| Model Registry | `AbstractModelRegistryStore` | `SqlAlchemyStore` (model_registry), `UnityCatalogStore` |
-| Artifact | `ArtifactRepository` | `LocalArtifactRepo`, `S3ArtifactRepo`, `GCSArtifactRepo` |
+| Store 種別     | 抽象クラス                   | 主要実装                                                 |
+| -------------- | ---------------------------- | -------------------------------------------------------- |
+| Tracking Store | `AbstractStore`              | `SQLAlchemyStore`, `FileStore`, `RestStore`              |
+| Model Registry | `AbstractModelRegistryStore` | `SqlAlchemyStore` (model_registry), `UnityCatalogStore`  |
+| Artifact       | `ArtifactRepository`         | `LocalArtifactRepo`, `S3ArtifactRepo`, `GCSArtifactRepo` |
 
 ストアは `MLFLOW_TRACKING_URI` で選択される：
+
 - `mlruns/` → FileStore
 - `sqlite:///mlflow.db` → SQLAlchemyStore
 - `http://server:5000` → RestStore
@@ -136,12 +137,12 @@ MLflow の最重要設計パターン。ストレージバックエンドを差�
 
 ## 7. Fluent API vs MlflowClient
 
-| 観点 | Fluent API (`mlflow.*`) | MlflowClient |
-|------|------------------------|-------------|
-| 対象 | 「現在のアクティブな Run」 | 任意の Run/Experiment |
-| スレッド管理 | スレッドローカルで自動管理 | 呼び出し元が管理 |
+| 観点         | Fluent API (`mlflow.*`)     | MlflowClient                         |
+| ------------ | --------------------------- | ------------------------------------ |
+| 対象         | 「現在のアクティブな Run」  | 任意の Run/Experiment                |
+| スレッド管理 | スレッドローカルで自動管理  | 呼び出し元が管理                     |
 | 主なユーザー | ML エンジニア（学習コード） | MLOps エンジニア（自動化スクリプト） |
-| ソース | `mlflow/tracking/fluent.py` | `mlflow/tracking/client.py` |
+| ソース       | `mlflow/tracking/fluent.py` | `mlflow/tracking/client.py`          |
 
 ---
 
@@ -151,6 +152,7 @@ MLflow の最重要設計パターン。ストレージバックエンドを差�
 `@mlflow.trace` デコレータや `mlflow.tracing.enable()` で自動計装が有効になる。
 
 主要コンポーネント：
+
 - `provider.py` — TracerProvider の初期化・スパン生成
 - `processor/` — スパンをバッファリングして Trace としてエクスポート
 - `export/` — MLflow Tracking Server へのエクスポート
@@ -160,28 +162,28 @@ MLflow の最重要設計パターン。ストレージバックエンドを差�
 
 ## 9. 各コンポーネントドキュメント（優先度順）
 
-| 優先度 | ドキュメント | 内容 |
-|--------|------------|------|
-| ★★★ | [tracking.md](tracking.md) | 実験追跡のコアロジック（Fluent API → Store） |
-| ★★★ | [server.md](server.md) | Flask REST API + FastAPI ラッパー構成 |
-| ★★★ | [tracing.md](tracing.md) | OpenTelemetry ベースの LLM トレーシング |
-| ★★ | [model-registry.md](model-registry.md) | モデルバージョニング・ステージ管理 |
-| ★★ | [artifacts.md](artifacts.md) | アーティファクト管理・ストレージ抽象化 |
-| ★★ | [plugin-system.md](plugin-system.md) | 統合プラグインパターン（LangChain, OpenAI 等） |
-| ★ | [genai-evaluation.md](genai-evaluation.md) | LLM 評価メトリクス |
-| ★ | [python-patterns.md](python-patterns.md) | 横断的な Python パターン（Pydantic, SQLAlchemy 等） |
+| 優先度 | ドキュメント                               | 内容                                                |
+| ------ | ------------------------------------------ | --------------------------------------------------- |
+| ★★★    | [tracking.md](tracking.md)                 | 実験追跡のコアロジック（Fluent API → Store）        |
+| ★★★    | [server.md](server.md)                     | Flask REST API + FastAPI ラッパー構成               |
+| ★★★    | [tracing.md](tracing.md)                   | OpenTelemetry ベースの LLM トレーシング             |
+| ★★     | [model-registry.md](model-registry.md)     | モデルバージョニング・ステージ管理                  |
+| ★★     | [artifacts.md](artifacts.md)               | アーティファクト管理・ストレージ抽象化              |
+| ★★     | [plugin-system.md](plugin-system.md)       | 統合プラグインパターン（LangChain, OpenAI 等）      |
+| ★      | [genai-evaluation.md](genai-evaluation.md) | LLM 評価メトリクス                                  |
+| ★      | [python-patterns.md](python-patterns.md)   | 横断的な Python パターン（Pydantic, SQLAlchemy 等） |
 
 ---
 
 ## 10. コードリーディングの起点
 
-| 起点 | ファイル | 理由 |
-|------|---------|------|
-| Fluent API | `mlflow/tracking/fluent.py` | `mlflow.log_metric()` 等の実装 |
-| Client | `mlflow/tracking/client.py` | 全操作の中心（3000行超） |
-| SQLAlchemy Store | `mlflow/store/tracking/sqlalchemy_store.py` | DB 永続化の実装 |
-| File Store | `mlflow/store/tracking/file_store.py` | ローカルファイル実装 |
-| Server エントリ | `mlflow/server/__init__.py` | Flask app の定義 |
-| FastAPI ラッパー | `mlflow/server/fastapi_app.py` | FastAPI + WSGI の統合 |
-| Tracing Provider | `mlflow/tracing/provider.py` | OTel TracerProvider |
-| エンティティ | `mlflow/entities/` | Run/Experiment/Span 等の型定義 |
+| 起点             | ファイル                                    | 理由                           |
+| ---------------- | ------------------------------------------- | ------------------------------ |
+| Fluent API       | `mlflow/tracking/fluent.py`                 | `mlflow.log_metric()` 等の実装 |
+| Client           | `mlflow/tracking/client.py`                 | 全操作の中心（3000行超）       |
+| SQLAlchemy Store | `mlflow/store/tracking/sqlalchemy_store.py` | DB 永続化の実装                |
+| File Store       | `mlflow/store/tracking/file_store.py`       | ローカルファイル実装           |
+| Server エントリ  | `mlflow/server/__init__.py`                 | Flask app の定義               |
+| FastAPI ラッパー | `mlflow/server/fastapi_app.py`              | FastAPI + WSGI の統合          |
+| Tracing Provider | `mlflow/tracing/provider.py`                | OTel TracerProvider            |
+| エンティティ     | `mlflow/entities/`                          | Run/Experiment/Span 等の型定義 |

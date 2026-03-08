@@ -81,11 +81,13 @@ def my_function(x, y): ...
 ```
 
 対応形式:
+
 - 同期関数・非同期関数 (`async def`)
 - ジェネレーター関数 (`yield`)
 - クラスメソッド・スタティックメソッド
 
 **実行ラップ (`_wrap_function`, fluent.py:272):**
+
 1. `_WrappingContext` を生成（`_wrapping_logic` ジェネレーターをラップ）
 2. `start_span()` コンテキストマネージャーで Span 作成
 3. `span.set_inputs(inputs)` で引数を記録
@@ -95,13 +97,13 @@ def my_function(x, y): ...
 
 **その他の主要 API:**
 
-| 関数 | 行 | 説明 |
-|------|----|------|
-| `start_span()` | 491 | コンテキストマネージャーで Span 作成（親子自動リンク） |
-| `start_span_no_context()` | 589 | グローバルコンテキスト外で Span を作成（分散トレーシング向け） |
-| `get_current_active_span()` | 1110 | 現在アクティブな MLflow Span を取得 |
-| `get_trace()` | 699 | メモリキャッシュ → Store の順で Trace を取得 |
-| `search_traces()` | — | Store からフィルタ・ページネーション付きで検索 |
+| 関数                        | 行   | 説明                                                           |
+| --------------------------- | ---- | -------------------------------------------------------------- |
+| `start_span()`              | 491  | コンテキストマネージャーで Span 作成（親子自動リンク）         |
+| `start_span_no_context()`   | 589  | グローバルコンテキスト外で Span を作成（分散トレーシング向け） |
+| `get_current_active_span()` | 1110 | 現在アクティブな MLflow Span を取得                            |
+| `get_trace()`               | 699  | メモリキャッシュ → Store の順で Trace を取得                   |
+| `search_traces()`           | —    | Store からフィルタ・ページネーション付きで検索                 |
 
 ### 3-2. TracerProvider (`mlflow/tracing/provider.py`)
 
@@ -109,14 +111,15 @@ def my_function(x, y): ...
 
 **2つの動作モード:**
 
-| モード | 設定 | 説明 |
-|--------|------|------|
-| Isolated（デフォルト） | `MLFLOW_USE_DEFAULT_TRACER_PROVIDER=false` | MLflow 専用 TracerProvider。外部 OTel と競合しない |
-| Global | `MLFLOW_USE_DEFAULT_TRACER_PROVIDER=true` | OTel グローバル TracerProvider を共用。外部計装と統合 |
+| モード                 | 設定                                       | 説明                                                  |
+| ---------------------- | ------------------------------------------ | ----------------------------------------------------- |
+| Isolated（デフォルト） | `MLFLOW_USE_DEFAULT_TRACER_PROVIDER=false` | MLflow 専用 TracerProvider。外部 OTel と競合しない    |
+| Global                 | `MLFLOW_USE_DEFAULT_TRACER_PROVIDER=true`  | OTel グローバル TracerProvider を共用。外部計装と統合 |
 
 **SpanProcessor 選択ロジック (`_initialize_tracer_provider`, provider.py:421):**
 
 優先順位:
+
 1. `set_destination()` で明示指定された保存先
    - `UCSchemaLocation` → `DatabricksUCTableSpanProcessor`
    - `MlflowExperimentLocation` → `MlflowV3SpanProcessor`
@@ -142,12 +145,14 @@ on_end(span) [94行]
 ```
 
 **`_update_trace_info` (base_mlflow.py:157):** ルート Span 終了時に TraceInfo を更新:
+
 - `execution_duration` (ミリ秒)
 - `state` (OK / ERROR)
 - `request_preview` / `response_preview`（JSON 要約）
 - トークン使用量・コストの集計
 
 **`MlflowV3SpanProcessor._start_trace` (mlflow_v3.py:30):**
+
 ```python
 # TraceInfo を生成して InMemoryTraceManager に登録
 trace_info = TraceInfo(
@@ -166,12 +171,13 @@ _trace_manager.register_trace(otel_trace_id, trace_info)
 
 **`export(spans)` (53行) — 2フェーズエクスポート:**
 
-| フェーズ | 処理 |
-|---------|------|
+| フェーズ                        | 処理                                                    |
+| ------------------------------- | ------------------------------------------------------- |
 | `_export_spans_incrementally()` | 個別 Span を逐次 Store に記録（リアルタイム可視化向け） |
-| `_export_traces()` | ルート Span 終了時に Trace をまとめて保存 |
+| `_export_traces()`              | ルート Span 終了時に Trace をまとめて保存               |
 
 **`_log_trace` (194行):**
+
 1. `add_size_stats_to_trace_metadata(trace)` — サイズ統計をメタデータに追加
 2. `client.start_trace(trace.info)` → Store に Trace エントリ作成
 3. `client._upload_trace_data(trace.info, trace.data)` → Span データをアップロード
@@ -182,6 +188,7 @@ _trace_manager.register_trace(otel_trace_id, trace_info)
 **シングルトン。Span の生存期間中、Trace をメモリ上で管理する。**
 
 **`_Trace` データクラス (trace_manager.py:20):**
+
 ```python
 @dataclass
 class _Trace:
@@ -193,12 +200,12 @@ class _Trace:
 
 **主要メソッド:**
 
-| メソッド | 行 | 説明 |
-|----------|----|------|
-| `register_trace()` | 78 | TraceInfo を TTL キャッシュに登録 |
-| `register_span()` | 95 | Span を対応する Trace に追加 |
-| `pop_trace()` | 178 | 完了した Trace をメモリから取り出し（LiveSpan → Span 変換） |
-| `get_trace()` | 131 | スレッドセーフなコンテキストマネージャーで Trace を参照 |
+| メソッド           | 行  | 説明                                                        |
+| ------------------ | --- | ----------------------------------------------------------- |
+| `register_trace()` | 78  | TraceInfo を TTL キャッシュに登録                           |
+| `register_span()`  | 95  | Span を対応する Trace に追加                                |
+| `pop_trace()`      | 178 | 完了した Trace をメモリから取り出し（LiveSpan → Span 変換） |
+| `get_trace()`      | 131 | スレッドセーフなコンテキストマネージャーで Trace を参照     |
 
 **TTL キャッシュ:** 長時間実行される Trace や孤立 Span によるメモリリークを防ぐため。
 
@@ -217,6 +224,7 @@ events                    ← 例外イベント・ストリーミングチャ�
 ```
 
 **`LiveSpan(Span)` (span.py:510):** ミュータブル。Span 実行中のみ使用。
+
 - OTelSpan を内部に保持
 - `set_inputs()` / `set_outputs()` / `set_attribute()` / `record_exception()` / `end()` が可変操作
 
@@ -238,43 +246,43 @@ tags                  ← ミュータブル KV（TRACE_NAME, SPANS_LOCATION, LI
 
 Store への直接インターフェース。
 
-| メソッド | 行 | 説明 |
-|----------|----|------|
-| `start_trace()` | 79 | Store に TraceInfo を永続化 |
-| `log_spans()` | 91 | Span を逐次記録 |
-| `get_trace()` | 139 | V4: batch_get_traces（リトライ付き）/ V3: キャッシュ → Store |
-| `get_trace_info()` | 123 | TraceInfo のみ取得（キャッシュ → Store） |
+| メソッド           | 行  | 説明                                                         |
+| ------------------ | --- | ------------------------------------------------------------ |
+| `start_trace()`    | 79  | Store に TraceInfo を永続化                                  |
+| `log_spans()`      | 91  | Span を逐次記録                                              |
+| `get_trace()`      | 139 | V4: batch_get_traces（リトライ付き）/ V3: キャッシュ → Store |
+| `get_trace_info()` | 123 | TraceInfo のみ取得（キャッシュ → Store）                     |
 
 ### 3-8. 主要な属性キー定数 (`mlflow/tracing/constant.py`)
 
 **SpanAttributeKey（Span 属性）:**
 
-| 定数 | 値 | 説明 |
-|------|----|------|
-| `REQUEST_ID` | `mlflow.traceRequestId` | Trace ID |
-| `INPUTS` | `mlflow.spanInputs` | 関数引数（JSON） |
-| `OUTPUTS` | `mlflow.spanOutputs` | 戻り値（JSON） |
-| `SPAN_TYPE` | `mlflow.spanType` | Span タイプ |
-| `CHAT_USAGE` | `mlflow.chat.tokenUsage` | トークン数 |
-| `LLM_COST` | `mlflow.llm.cost` | コスト内訳 |
-| `MODEL` | `mlflow.llm.model` | モデル名 |
+| 定数         | 値                       | 説明             |
+| ------------ | ------------------------ | ---------------- |
+| `REQUEST_ID` | `mlflow.traceRequestId`  | Trace ID         |
+| `INPUTS`     | `mlflow.spanInputs`      | 関数引数（JSON） |
+| `OUTPUTS`    | `mlflow.spanOutputs`     | 戻り値（JSON）   |
+| `SPAN_TYPE`  | `mlflow.spanType`        | Span タイプ      |
+| `CHAT_USAGE` | `mlflow.chat.tokenUsage` | トークン数       |
+| `LLM_COST`   | `mlflow.llm.cost`        | コスト内訳       |
+| `MODEL`      | `mlflow.llm.model`       | モデル名         |
 
 **TraceMetadataKey（Trace メタデータ）:**
 
-| 定数 | 値 | 説明 |
-|------|----|------|
-| `SOURCE_RUN` | `mlflow.sourceRun` | 関連 MLflow Run ID |
-| `MODEL_ID` | `mlflow.modelId` | モデル識別子 |
+| 定数          | 値                        | 説明                   |
+| ------------- | ------------------------- | ---------------------- |
+| `SOURCE_RUN`  | `mlflow.sourceRun`        | 関連 MLflow Run ID     |
+| `MODEL_ID`    | `mlflow.modelId`          | モデル識別子           |
 | `TOKEN_USAGE` | `mlflow.trace.tokenUsage` | 全 Span のトークン合計 |
-| `COST` | `mlflow.trace.cost` | 合計コスト（USD） |
+| `COST`        | `mlflow.trace.cost`       | 合計コスト（USD）      |
 
 **TraceTagKey（Trace タグ）:**
 
-| 定数 | 値 | 説明 |
-|------|----|------|
-| `TRACE_NAME` | `mlflow.traceName` | 表示名 |
-| `SPANS_LOCATION` | `mlflow.trace.spansLocation` | `TRACKING_STORE` or `ARTIFACT_REPO` |
-| `LINKED_PROMPTS` | `mlflow.linkedPrompts` | リンクされたプロンプトバージョン（JSON） |
+| 定数             | 値                           | 説明                                     |
+| ---------------- | ---------------------------- | ---------------------------------------- |
+| `TRACE_NAME`     | `mlflow.traceName`           | 表示名                                   |
+| `SPANS_LOCATION` | `mlflow.trace.spansLocation` | `TRACKING_STORE` or `ARTIFACT_REPO`      |
+| `LINKED_PROMPTS` | `mlflow.linkedPrompts`       | リンクされたプロンプトバージョン（JSON） |
 
 ---
 

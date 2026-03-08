@@ -59,21 +59,25 @@ sequenceDiagram
 ### 3-1. サーバー起動 (`mlflow/server/__init__.py`)
 
 **グローバル Flask アプリ (66行):**
+
 ```python
 app = Flask(__name__, static_folder=REL_STATIC_DIR)
 ```
 
 **`_run_server()` (320行) の主な処理:**
+
 1. 環境変数マップ構築 (352行) — `_MLFLOW_SERVER_FILE_STORE`、`_MLFLOW_SERVER_ARTIFACT_ROOT` 等
 2. WSGI サーバー選択 (384行)
    - Uvicorn (デフォルト・推奨) → FastAPI → Flask WSGIMiddleware
    - Gunicorn / Waitress → Flask 直接
 3. Flask ルート登録 (82行)
+
    ```python
    app.before_request(workspace_before_request_handler)
    for http_path, handler, methods in handlers.get_endpoints():
        app.add_url_rule(http_path, handler.__name__, handler, methods=methods)
    ```
+
 4. カスタムルート (98〜180行) — `/health`、`/version`、`/get-artifact`、`/static-files/<path>`、`/`（React SPA）
 5. 子プロセス実行 (468行) + シグナル転送 (475行)
 
@@ -98,6 +102,7 @@ FastAPI App
 6451 行。Protobuf サービス定義からエンドポイントを自動生成する。
 
 **エンドポイント登録 (`get_endpoints()`, 5428行):**
+
 ```python
 def get_endpoints(get_handler=get_handler):
     return (
@@ -112,19 +117,20 @@ def get_endpoints(get_handler=get_handler):
 ```
 
 **Protobuf → Flask パス変換 (5392行):**
+
 - `{run_id}` → `<run_id>`（Flask パスパラメーター形式）
 - 各エンドポイントは `/api/2.0/mlflow/*` と `/ajax-api/2.0/mlflow/*` の両方に登録
 
 **ハンドラー辞書 (`HANDLERS`, 6284行):** 100+ エントリー
 
-| カテゴリ | 例 | 行 |
-|----------|----|----|
-| Tracking | `_create_experiment`, `_create_run`, `_log_metric` | 1284〜 |
-| Model Registry | `_create_registered_model`, `_create_model_version` | 2317〜 |
-| Artifacts | `_download_artifact`, `_upload_artifact` | 3000〜 |
-| Tracing | `_start_trace_v3`, `_search_traces_v3` | 3500〜 |
-| Gateway | `_list_supported_providers`, `_invoke_scorer_handler` | 4000〜 |
-| Workspace | `_list_workspaces_handler`, `_create_workspace_handler` | 1120〜 |
+| カテゴリ       | 例                                                      | 行     |
+| -------------- | ------------------------------------------------------- | ------ |
+| Tracking       | `_create_experiment`, `_create_run`, `_log_metric`      | 1284〜 |
+| Model Registry | `_create_registered_model`, `_create_model_version`     | 2317〜 |
+| Artifacts      | `_download_artifact`, `_upload_artifact`                | 3000〜 |
+| Tracing        | `_start_trace_v3`, `_search_traces_v3`                  | 3500〜 |
+| Gateway        | `_list_supported_providers`, `_invoke_scorer_handler`   | 4000〜 |
+| Workspace      | `_list_workspaces_handler`, `_create_workspace_handler` | 1120〜 |
 
 ### 3-4. デコレーターチェーン
 
@@ -140,6 +146,7 @@ def _some_handler():
 ```
 
 `@catch_mlflow_exception` の実装 (991行):
+
 ```python
 def catch_mlflow_exception(func):
     @wraps(func)
@@ -183,11 +190,11 @@ Store はグローバルキャッシュ (`_tracking_store`) で再利用。
 
 **URI スキーム → Store 実装:**
 
-| URI プレフィックス | Store クラス |
-|------------------|-------------|
-| `file://` | `FileStore` |
+| URI プレフィックス                     | Store クラス                                        |
+| -------------------------------------- | --------------------------------------------------- |
+| `file://`                              | `FileStore`                                         |
 | `sqlite://` `postgresql://` `mysql://` | `SQLAlchemyStore` / `WorkspaceAwareSQLAlchemyStore` |
-| `databricks://` | `DatabricksTracingRestStore` |
+| `databricks://`                        | `DatabricksTracingRestStore`                        |
 
 ### 3-7. ワークスペース対応 (`mlflow/server/workspace_helpers.py`)
 
@@ -204,15 +211,16 @@ teardown_request → workspace_context.clear_server_request_workspace()
 
 ### 3-8. 認証・認可 (`mlflow/server/auth/`)
 
-| ファイル | 役割 |
-|---------|------|
-| `routes.py` | 認証 REST エンドポイント定義 (`/api/2.0/mlflow/users/*`) |
-| `sqlalchemy_store.py` | ユーザー・パーミッション DB（SQLAlchemy + Alembic） |
-| `permissions.py` | 実験・モデルへのパーミッション管理 |
-| `config.py` | 認証設定 |
-| `db/migrations/` | Alembic マイグレーション |
+| ファイル              | 役割                                                     |
+| --------------------- | -------------------------------------------------------- |
+| `routes.py`           | 認証 REST エンドポイント定義 (`/api/2.0/mlflow/users/*`) |
+| `sqlalchemy_store.py` | ユーザー・パーミッション DB（SQLAlchemy + Alembic）      |
+| `permissions.py`      | 実験・モデルへのパーミッション管理                       |
+| `config.py`           | 認証設定                                                 |
+| `db/migrations/`      | Alembic マイグレーション                                 |
 
 **認証エンドポイント例:**
+
 - `POST /api/2.0/mlflow/users/create` — ユーザー作成
 - `POST /api/2.0/mlflow/experiments/permissions/create` — 実験パーミッション付与
 - `GET /api/2.0/mlflow/experiments/permissions/get` — パーミッション確認
@@ -220,6 +228,7 @@ teardown_request → workspace_context.clear_server_request_workspace()
 ### 3-9. セキュリティ (`mlflow/server/security.py`)
 
 `init_security_middleware(app)` で以下を設定:
+
 1. **Host ヘッダー検証** — DNS Rebinding 攻撃対策
 2. **CORS** — `flask-cors` で許可オリジン制御
 3. **セキュリティヘッダー** — X-Frame-Options 等
@@ -240,12 +249,12 @@ POST /gateway/{endpoint_name}/mlflow/invocations
 
 FastAPI ルーター。バックエンドは Huey SQLite キュー (`jobs/`)。
 
-| エンドポイント | 役割 |
-|-------------|------|
-| `POST /ajax-api/3.0/jobs/` | ジョブ投入 |
-| `GET /ajax-api/3.0/jobs/{job_id}` | ジョブ状態取得 |
+| エンドポイント                             | 役割             |
+| ------------------------------------------ | ---------------- |
+| `POST /ajax-api/3.0/jobs/`                 | ジョブ投入       |
+| `GET /ajax-api/3.0/jobs/{job_id}`          | ジョブ状態取得   |
 | `PATCH /ajax-api/3.0/jobs/cancel/{job_id}` | ジョブキャンセル |
-| `POST /ajax-api/3.0/jobs/search` | ジョブ検索 |
+| `POST /ajax-api/3.0/jobs/search`           | ジョブ検索       |
 
 ---
 
@@ -315,18 +324,18 @@ SQLAlchemy Store の接続プール切れは `OperationalError` が `MlflowExcep
 
 ## 6. 主要な環境変数
 
-| 変数名 | 説明 |
-|--------|------|
-| `_MLFLOW_SERVER_FILE_STORE` | バックエンド Store URI |
-| `_MLFLOW_SERVER_REGISTRY_STORE` | Model Registry URI |
-| `_MLFLOW_SERVER_ARTIFACT_ROOT` | デフォルト artifact ルート |
-| `_MLFLOW_SERVER_SERVE_ARTIFACTS` | Artifact プロキシ有効化 |
-| `_MLFLOW_SERVER_ARTIFACTS_ONLY` | Artifacts-only モード |
-| `_MLFLOW_STATIC_PREFIX` | 静的ファイルプレフィックス |
-| `_MLFLOW_SGI_NAME` | WSGI サーバー名（uvicorn/gunicorn/waitress） |
-| `MLFLOW_FLASK_SERVER_SECRET_KEY` | Flask セッションキー |
-| `_MLFLOW_HUEY_STORAGE_PATH` | Huey SQLite パス（ジョブキュー） |
-| `prometheus_multiproc_dir` | Prometheus メトリクスディレクトリ |
+| 変数名                           | 説明                                         |
+| -------------------------------- | -------------------------------------------- |
+| `_MLFLOW_SERVER_FILE_STORE`      | バックエンド Store URI                       |
+| `_MLFLOW_SERVER_REGISTRY_STORE`  | Model Registry URI                           |
+| `_MLFLOW_SERVER_ARTIFACT_ROOT`   | デフォルト artifact ルート                   |
+| `_MLFLOW_SERVER_SERVE_ARTIFACTS` | Artifact プロキシ有効化                      |
+| `_MLFLOW_SERVER_ARTIFACTS_ONLY`  | Artifacts-only モード                        |
+| `_MLFLOW_STATIC_PREFIX`          | 静的ファイルプレフィックス                   |
+| `_MLFLOW_SGI_NAME`               | WSGI サーバー名（uvicorn/gunicorn/waitress） |
+| `MLFLOW_FLASK_SERVER_SECRET_KEY` | Flask セッションキー                         |
+| `_MLFLOW_HUEY_STORAGE_PATH`      | Huey SQLite パス（ジョブキュー）             |
+| `prometheus_multiproc_dir`       | Prometheus メトリクスディレクトリ            |
 
 ---
 
