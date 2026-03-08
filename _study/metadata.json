@@ -81,6 +81,16 @@
       "industry": ["IT"],
       "topics": ["SqlAlchemyStore", "ManagedSessionMaker", "log_batch", "log_metrics", "log_params", "set_tags", "search_runs", "latest_metrics", "selectinload", "WorkspaceAware", "Alembic", "IntegrityError"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "autologging",
+      "path": "_study/autologging.md",
+      "title": "MLflow Autologging",
+      "description": "post-import hook による遅延初期化・@autologging_integration デコレーターと AUTOLOGGING_INTEGRATIONS 辞書・gorilla による動的メソッドパッチ・safe_patch() の例外分離設計（patch 側バグはユーザーコードを止めない）・MlflowAutologgingQueueingClient によるバッチ log_batch 送信・_TrainingSession によるメタ推定器ネスト検知・学習前後のメタデータ記録（params/metrics/model/dataset）・sklearn.metrics 関数の PostTraining 自動メトリクス・バージョン検証・警告制御",
+      "tags": ["Autologging", "sklearn", "gorilla", "パッチ", "QueueingClient", "TrainingSession"],
+      "industry": ["IT"],
+      "topics": ["autolog", "autologging_integration", "safe_patch", "gorilla", "MlflowAutologgingQueueingClient", "fit_mlflow", "_SklearnTrainingSession", "AUTOLOGGING_INTEGRATIONS", "with_managed_run", "AutologgingEventLogger", "PostTrainingMetrics", "log_batch"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
