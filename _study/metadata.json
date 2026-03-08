@@ -41,6 +41,16 @@
       "industry": ["IT"],
       "topics": ["Flask", "FastAPI", "Uvicorn", "Gunicorn", "handlers", "get_endpoints", "TrackingStoreRegistry", "WorkspaceMiddleware", "Auth", "Gateway", "JobAPI", "CORS", "WSGI"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "tracing",
+      "path": "_study/tracing.md",
+      "title": "MLflow Tracing",
+      "description": "@mlflow.trace デコレーターから Store 保存までの完全なデータフロー・OpenTelemetry ラッパー設計（LiveSpan/Span/TracerProvider）・Isolated/Global モードの違い・2フェーズエクスポート（逐次+まとめ）・InMemoryTraceManager の役割・SpanType/属性キー定数・V3/V4 Trace ID 形式・分散トレーシング対応・エラーハンドリング",
+      "tags": ["Tracing", "OpenTelemetry", "Span", "Trace", "LLM", "デコレーター"],
+      "industry": ["IT"],
+      "topics": ["mlflow.trace", "LiveSpan", "TracerProvider", "SpanProcessor", "SpanExporter", "InMemoryTraceManager", "TracingClient", "TraceInfo", "SpanType", "TokenUsage", "DistributedTracing"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
