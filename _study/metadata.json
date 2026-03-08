@@ -31,6 +31,16 @@
       "industry": ["IT"],
       "topics": ["log_metric", "log_param", "start_run", "TrackingServiceClient", "AbstractStore", "FileStore", "SQLAlchemyStore", "RestStore", "RunContextProvider", "AsyncLogging", "RunOperations"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "server",
+      "path": "_study/server.md",
+      "title": "MLflow Server",
+      "description": "Flask + FastAPI ハイブリッド構成・Protobuf ドリブン API 自動生成・リクエスト処理パイプライン（Uvicorn → FastAPI → Flask → Store）・デコレーターチェーン・ワークスペース対応・認証認可・ゲートウェイ/ジョブ API・セキュリティミドルウェア（CORS/Host検証）",
+      "tags": ["Server", "Flask", "FastAPI", "REST API", "Protobuf", "認証", "Gateway"],
+      "industry": ["IT"],
+      "topics": ["Flask", "FastAPI", "Uvicorn", "Gunicorn", "handlers", "get_endpoints", "TrackingStoreRegistry", "WorkspaceMiddleware", "Auth", "Gateway", "JobAPI", "CORS", "WSGI"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
