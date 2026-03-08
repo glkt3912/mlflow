@@ -111,6 +111,26 @@
       "industry": ["IT"],
       "topics": ["Experiment", "Run", "Param", "Metric", "Artifact", "TrackingServer", "ArtifactStore", "BackendStore", "ModelRegistry", "Autologging", "Tracing", "FluentAPI", "MlflowClient"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "python_for_nodejs_dev",
+      "path": "_study/python_for_nodejs_dev.md",
+      "title": "Python コード読み方ガイド — Node.js/NestJS 開発者向け",
+      "description": "NestJS/TypeScript 開発者が MLflow ソースを読む際に詰まる Python 構文を解説。型ヒント/Optional/Union・dataclass と field(default_factory)・デコレーター（関数/パラメーター付き/クラス）・contextmanager と with 文・__init__.py とモジュール構造・abstractmethod と ABC・*args/**kwargs・リスト内包表記・ClassVar とクラス変数・例外処理パターン・GIL と ThreadPoolExecutor・MLflow 固有パターン（Registry/property/プレフィックス慣例）。各構文の TypeScript 対応コードを併記",
+      "tags": ["Python", "入門", "Node.js", "NestJS", "型ヒント", "デコレーター", "contextmanager"],
+      "industry": ["IT"],
+      "topics": ["TypeHints", "dataclass", "abstractmethod", "contextmanager", "decorator", "kwargs", "listcomprehension", "classmethod", "staticmethod", "property", "isinstance", "ThreadPoolExecutor"],
+      "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "fastapi_mlflow_recipe",
+      "path": "_study/fastapi_mlflow_recipe.md",
+      "title": "MLflow × FastAPI 実践レシピ — NestJS 開発者向け",
+      "description": "NestJS 開発者が FastAPI + MLflow で ML API を構築する実践ガイド。FastAPI/NestJS 対応表（Router/Controller・Depends/Injectable・BaseModel/DTO・BackgroundTasks/Queue）・Pydantic スキーマ定義・TrackingService と RegistryService の実装・DI パターン（lru_cache + Depends）・認証 Guard・Middleware・推論エンドポイント（モデルキャッシュ付き）・pydantic_settings による環境変数管理・TestClient + dependency_overrides によるテスト・Docker Compose 構成",
+      "tags": ["FastAPI", "NestJS", "実践", "API", "推論", "テスト", "Docker"],
+      "industry": ["IT"],
+      "topics": ["FastAPI", "Pydantic", "Depends", "APIRouter", "BackgroundTasks", "TestClient", "lifespan", "BaseSettings", "MlflowClient", "pyfunc", "register_model", "set_alias"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
