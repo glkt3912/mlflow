@@ -91,6 +91,16 @@
       "industry": ["IT"],
       "topics": ["autolog", "autologging_integration", "safe_patch", "gorilla", "MlflowAutologgingQueueingClient", "fit_mlflow", "_SklearnTrainingSession", "AUTOLOGGING_INTEGRATIONS", "with_managed_run", "AutologgingEventLogger", "PostTrainingMetrics", "log_batch"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "projects",
+      "path": "_study/projects.md",
+      "title": "MLflow Projects",
+      "description": "MLproject YAML の構造（conda_env/python_env/docker_env/エントリーポイント/パラメータ型）・mlflow.run() から subprocess.Popen までのデータフロー・AbstractBackend プラグインシステム・LocalBackend（同期/非同期実行）・DatabricksJobRunner（DBFS TAR アップロード・Jobs API）・Kubernetes Job 実行・SubmittedRun/LocalSubmittedRun のステータス管理・path 型パラメータの自動 URI ダウンロード・環境変数（MLFLOW_RUN_ID/MLFLOW_TRACKING_URI）による子プロセスとの連携",
+      "tags": ["Projects", "MLproject", "LocalBackend", "Databricks", "Kubernetes", "Docker", "Conda", "SubmittedRun"],
+      "industry": ["IT"],
+      "topics": ["mlflow.run", "_run", "LocalBackend", "AbstractBackend", "load_backend", "EntryPoint", "Parameter", "compute_command", "get_or_create_run", "get_run_env_vars", "DatabricksSubmittedRun", "LocalSubmittedRun", "KubernetesSubmittedRun", "subprocess.Popen", "fetch_and_validate_project"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
