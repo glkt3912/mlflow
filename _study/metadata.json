@@ -21,6 +21,16 @@
       "industry": ["IT"],
       "topics": ["Experiment", "Run", "Metric", "Param", "Tag", "Artifact", "RegisteredModel", "ModelVersion", "Span", "Trace", "LoggedModel", "BackendStore", "ArtifactStore", "MLflow"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "tracking",
+      "path": "_study/tracking.md",
+      "title": "MLflow Tracking レイヤー",
+      "description": "Fluent API → MlflowClient → TrackingServiceClient → AbstractStore の3層構造・log_metric/start_run の呼び出しフロー（Mermaid図）・Context Registry による実行環境自動タグ付け（Git/Jupyter/Databricks）・非同期ロギング（RunOperations）・Store バックエンド（FileStore/SQLAlchemyStore/RestStore）の詳細実装と設計の Why",
+      "tags": ["Tracking", "Fluent API", "MlflowClient", "Store", "ContextRegistry"],
+      "industry": ["IT"],
+      "topics": ["log_metric", "log_param", "start_run", "TrackingServiceClient", "AbstractStore", "FileStore", "SQLAlchemyStore", "RestStore", "RunContextProvider", "AsyncLogging", "RunOperations"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
