@@ -131,6 +131,16 @@
       "industry": ["IT"],
       "topics": ["FastAPI", "Pydantic", "Depends", "APIRouter", "BackgroundTasks", "TestClient", "lifespan", "BaseSettings", "MlflowClient", "pyfunc", "register_model", "set_alias"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "llm_tracing",
+      "path": "_study/llm_tracing.md",
+      "title": "MLflow LLM トレーシング詳細 — NestJS 開発者向け",
+      "description": "NestJS/OpenTelemetry の知識を起点に MLflow LLM トレーシングを解説。@mlflow.trace デコレーター（同期/非同期/ジェネレーター対応）・start_span コンテキストマネージャー・SpanType 一覧（LLM/CHAIN/AGENT/TOOL/RETRIEVER等）・LiveSpan の主要メソッド・SpanAttributeKey とトークン使用量記録・自動計装（openai/anthropic/langchain autolog）・RAG パイプライン実践例・ストリーミング対応・PII フィルター・W3C TraceContext 分散トレーシング・InMemoryTraceManager の TTL キャッシュ・エクスポートフロー",
+      "tags": ["Tracing", "LLM", "OpenTelemetry", "RAG", "FastAPI", "分散トレーシング", "PII"],
+      "industry": ["IT"],
+      "topics": ["mlflow.trace", "start_span", "SpanType", "LiveSpan", "SpanAttributeKey", "CHAT_USAGE", "autolog", "InMemoryTraceManager", "MlflowV3SpanExporter", "TracerProvider", "traceparent", "get_tracing_context_headers_for_http_request", "output_reducer"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
