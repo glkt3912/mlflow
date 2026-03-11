@@ -141,6 +141,16 @@
       "industry": ["IT"],
       "topics": ["mlflow.trace", "start_span", "SpanType", "LiveSpan", "SpanAttributeKey", "CHAT_USAGE", "autolog", "InMemoryTraceManager", "MlflowV3SpanExporter", "TracerProvider", "traceparent", "get_tracing_context_headers_for_http_request", "output_reducer"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "production_ops",
+      "path": "_study/production_ops.md",
+      "title": "MLflow 運用設計ガイド — 本番環境構築",
+      "description": "PostgreSQL（RDS Multi-AZ）+ S3 構成・IAM ポリシー・Gunicorn+Uvicorn マルチワーカー設定・組み込み Basic 認証とユーザー管理 API・Nginx リバースプロキシ・Docker Compose・Kubernetes Deployment（IRSA）・マルチチーム実験命名規則・GitHub Actions CI/CD パイプライン・Prometheus モニタリング・S3 ライフサイクル/コスト最適化・バックアップ・リストア手順・よくあるトラブル（コネクション枯渇/マルチパートアップロード失敗/Run 数増加による低速化）・本番移行チェックリスト",
+      "tags": ["運用", "本番", "PostgreSQL", "S3", "Kubernetes", "Docker", "CI/CD", "認証", "監視"],
+      "industry": ["IT"],
+      "topics": ["PostgreSQL", "RDS", "S3", "IAM", "Gunicorn", "Nginx", "BasicAuth", "Kubernetes", "IRSA", "Prometheus", "GitHub Actions", "PgBouncer", "Alembic", "VACUUM"],
+      "updatedAt": "2026-03-08"
     }
   ]
 }
