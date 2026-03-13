@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-03-08",
+  "lastUpdated": "2026-03-13",
   "documents": [
     {
       "id": "architecture",
@@ -151,6 +151,56 @@
       "industry": ["IT"],
       "topics": ["PostgreSQL", "RDS", "S3", "IAM", "Gunicorn", "Nginx", "BasicAuth", "Kubernetes", "IRSA", "Prometheus", "GitHub Actions", "PgBouncer", "Alembic", "VACUUM"],
       "updatedAt": "2026-03-08"
+    },
+    {
+      "id": "ai_gateway",
+      "path": "_study/ai_gateway.md",
+      "title": "MLflow AI Gateway — NestJS 開発者向けガイド",
+      "description": "複数 LLM プロバイダー（OpenAI/Anthropic/Bedrock/Gemini 等）を 1 つの OpenAI 互換 API に統一するリバースプロキシ。Kong/AWS API Gateway に相当。config.yaml でルーティング宣言・レート制限・トラフィック分割（A/B テスト）・バジェット追跡。FastAPI の動的ルート登録・BaseProvider プラグインシステム・SlowAPI によるレート制限・MLflow Tracing との統合。NestJS の OpenAI SDK から baseURL を変えるだけで呼び出し可能。",
+      "tags": ["AI Gateway", "LLM", "OpenAI", "Anthropic", "Bedrock", "プロキシ", "レート制限", "A/Bテスト"],
+      "industry": ["IT"],
+      "topics": ["GatewayAPI", "EndpointConfig", "Provider", "BaseProvider", "TrafficRouteProvider", "FallbackProvider", "Limiter", "BudgetTracker", "config.yaml", "OpenAI互換", "SlowAPI", "ProviderRegistry"],
+      "updatedAt": "2026-03-13"
+    },
+    {
+      "id": "prompt_registry",
+      "path": "_study/prompt_registry.md",
+      "title": "MLflow Prompt Registry — NestJS 開発者向けガイド",
+      "description": "LLM プロンプトの npm レジストリ。バージョン管理（整数インクリメント）・Alias（production/staging/@latest）・テンプレート変数（{{variable}}/Jinja2）・モデル設定・response_format による構造化出力。内部実装は Model Registry の RegisteredModel+ModelVersion に IS_PROMPT_TAG_KEY タグで識別。PromptCache（スレッドセーフ、TTL 対応）によるパフォーマンス最適化。register_prompt/load_prompt/set_prompt_alias/search_prompts API。",
+      "tags": ["Prompt Registry", "プロンプト管理", "LLM", "バージョン管理", "Alias", "テンプレート"],
+      "industry": ["IT"],
+      "topics": ["register_prompt", "load_prompt", "set_prompt_alias", "PromptVersion", "PromptCache", "IS_PROMPT_TAG_KEY", "PROMPT_TEXT_TAG_KEY", "format", "Jinja2", "response_format", "PromptModelConfig", "search_prompts"],
+      "updatedAt": "2026-03-13"
+    },
+    {
+      "id": "pyfunc_models",
+      "path": "_study/pyfunc_models.md",
+      "title": "MLflow pyfunc / Model Flavors / ModelSignature — NestJS 開発者向けガイド",
+      "description": "どんなフレームワーク（sklearn/PyTorch/HuggingFace/カスタム）のモデルも同一 predict() API でロードできる統一ラッパー。Docker ENTRYPOINT 規約に相当。MLmodel YAML の構造・loader_module による動的ロード・PythonModel カスタムモデル・ModelSignature（入出力スキーマ）・infer_signature・mlflow models serve による HTTP API 化（/invocations エンドポイント）・models:/name@alias URI の解決フロー。",
+      "tags": ["pyfunc", "Model Flavors", "ModelSignature", "カスタムモデル", "PythonModel", "モデルロード"],
+      "industry": ["IT"],
+      "topics": ["pyfunc", "load_model", "PythonModel", "PyFuncModel", "ModelSignature", "infer_signature", "Schema", "ColSpec", "MLmodel", "loader_module", "save_model", "log_model", "scoring_server", "models serve", "invocations"],
+      "updatedAt": "2026-03-13"
+    },
+    {
+      "id": "genai_evaluation",
+      "path": "_study/genai_evaluation.md",
+      "title": "MLflow GenAI Evaluation — NestJS 開発者向けガイド",
+      "description": "LLM アプリの品質を自動採点して Tracking に記録する評価パイプライン。Jest の expect()+レポーターに相当。mlflow.genai.evaluate() の 4 パターン（入出力・predict_fn・既存トレース・マルチターン）。組み込みスコアラー（Correctness/Safety/Fluency/RelevanceToQuery/RetrievalRelevance 等）。@scorer デコレータによるカスタムスコアラー定義。評価結果は Trace の Feedback/Assessment として記録。メトリクス集約（mean/max/p90）。CI/CD への組み込みパターン。",
+      "tags": ["GenAI Evaluation", "スコアラー", "LLM", "評価", "品質", "Feedback", "Correctness", "Safety"],
+      "industry": ["IT"],
+      "topics": ["evaluate", "Correctness", "Safety", "Fluency", "RelevanceToQuery", "Guidelines", "scorer", "EvaluationResult", "Feedback", "Assessment", "EvalHarness", "aggregation", "ConversationSimulator", "predict_fn", "builtin_scorers"],
+      "updatedAt": "2026-03-13"
+    },
+    {
+      "id": "dataset_tracking",
+      "path": "_study/dataset_tracking.md",
+      "title": "MLflow Dataset Tracking — NestJS 開発者向けガイド",
+      "description": "どのデータで学習・評価したかを Run に紐付けて再現性を管理する機能。package-lock.json の依存バージョン固定に相当。from_pandas/from_numpy/from_spark/load_delta/from_huggingface などのファクトリ関数。8 文字 MD5 ダイジェストによるデータ変更検知。DatasetSource の自動解決（S3/GCS/Azure/HTTP/Delta/HuggingFace/ローカル）。スキーマ・プロファイル自動推論。context（training/eval/test）と tags による整理。",
+      "tags": ["Dataset Tracking", "再現性", "pandas", "numpy", "spark", "Delta", "データ管理"],
+      "industry": ["IT"],
+      "topics": ["log_input", "log_inputs", "from_pandas", "from_numpy", "from_spark", "load_delta", "from_huggingface", "from_polars", "Dataset", "DatasetSource", "DatasetInput", "digest", "compute_pandas_digest", "MetaDataset", "DeltaDatasetSource", "S3ArtifactDatasetSource"],
+      "updatedAt": "2026-03-13"
     }
   ]
 }
